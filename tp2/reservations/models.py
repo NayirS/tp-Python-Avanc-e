@@ -23,7 +23,9 @@ class Materiel(models.Model):
     reference = models.CharField(
         max_length=8,
         unique=True,
-        validators=[RegexValidator(r"^[A-Z]{3}-[0-9]{4}$", "Format attendu : ABC-1234")],
+        validators=[
+            RegexValidator(r"^[A-Z]{3}-[0-9]{4}$", "Format attendu : ABC-1234")
+        ],
     )
     nom = models.CharField(max_length=100)
     description = models.TextField(blank=True)
@@ -42,3 +44,11 @@ class Materiel(models.Model):
 
     def get_absolute_url(self):
         return reverse("reservations:materiel", args=[self.reference])
+
+    def en_dict(self):
+        return {
+            "reference": self.reference,
+            "nom": self.nom,
+            "categorie": self.categorie.slug,
+            "en_service": self.etat == self.Etat.EN_SERVICE,
+        }
