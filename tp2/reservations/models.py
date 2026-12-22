@@ -74,7 +74,7 @@ class ReservationQuerySet(models.QuerySet):
         )
 
     def chevauchant(self, debut, fin):
-        """Celles qui ont au moins un jour en commun avec la période, bornes comprises."""
+        """Celles qui ont au moins un jour en commun avec la période."""
         return self.filter(debut__lte=fin, fin__gte=debut)
 
 
