@@ -121,3 +121,40 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# Journalisation
+
+DOSSIER_LOGS = BASE_DIR / 'logs'
+DOSSIER_LOGS.mkdir(exist_ok=True)
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'detaille': {
+            'format': '{asctime} {levelname} {name} {message}',
+            'style': '{',
+        },
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'detaille',
+        },
+        'fichier': {
+            'class': 'logging.handlers.RotatingFileHandler',
+            'filename': DOSSIER_LOGS / 'campus.log',
+            'maxBytes': 1_000_000,
+            'backupCount': 3,
+            'encoding': 'utf-8',
+            'formatter': 'detaille',
+        },
+    },
+    'loggers': {
+        'reservations': {
+            'handlers': ['console', 'fichier'],
+            'level': 'INFO',
+        },
+    },
+}
