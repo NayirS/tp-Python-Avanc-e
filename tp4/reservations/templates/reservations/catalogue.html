@@ -1,0 +1,33 @@
+{% extends "reservations/base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block contenu %}
+<h1>{{ titre }}</h1>
+<nav class="categories">
+  <a href="{% url 'reservations:catalogue' %}">Tout le catalogue</a>
+  {% for nom, nombre in categories.items %}
+    <a href="{% url 'reservations:categorie' nom %}">{{ nom|capfirst }} ({{ nombre }})</a>
+  {% endfor %}
+</nav>
+<form action="{% url 'reservations:catalogue' %}" class="recherche">
+  <input name="q" value="{{ q }}" aria-label="Recherche">
+  <button>Chercher</button>
+</form>
+<div class="grille">
+  {% for materiel in materiels %}
+    <a class="carte" href="{% url 'reservations:materiel' materiel.reference %}">
+      <strong>{{ materiel.nom }}</strong>
+      <span>{{ materiel.categorie }} · {{ materiel.reference }}</span>
+      {% if not materiel.est_reservable %}<span class="badge gris">{{ materiel.get_etat_display }}</span>{% endif %}
+    </a>
+  {% empty %}
+    <p>Aucun matériel trouvé.</p>
+  {% endfor %}
+</div>
+{% if page_obj.has_other_pages %}
+<nav class="pagination" aria-label="Pages">
+  {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}">Précédent</a>{% endif %}
+  <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}">Suivant</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

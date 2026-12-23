@@ -1,0 +1,23 @@
+{% extends "reservations/base.html" %}
+{% block titre %}Mes réservations{% endblock %}
+{% block contenu %}
+<h1>Mes réservations</h1>
+{% if reservations %}
+<table>
+  <thead><tr><th>Matériel</th><th>Période</th><th>Statut</th><th></th></tr></thead>
+  <tbody>
+  {% for reservation in reservations %}
+    {% url 'reservations:annuler' reservation.pk as lien_annuler %}
+    <tr>
+      <td><a href="{{ reservation.materiel.get_absolute_url }}">{{ reservation.materiel }}</a></td>
+      <td>{{ reservation.debut|date:"d/m/Y" }} – {{ reservation.fin|date:"d/m/Y" }}</td>
+      <td>{{ reservation.get_statut_display }}</td>
+      <td>{% if reservation.est_annulable and lien_annuler %}<form method="post" action="{{ lien_annuler }}">{% csrf_token %}<button class="lien">Annuler</button></form>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Vous n'avez aucune réservation.</p>
+{% endif %}
+{% endblock %}
