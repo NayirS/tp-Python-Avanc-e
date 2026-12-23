@@ -1,0 +1,106 @@
+[
+  {
+    "model": "reservations.categorie",
+    "pk": 1,
+    "fields": {
+      "nom": "Audiovisuel",
+      "slug": "audiovisuel"
+    }
+  },
+  {
+    "model": "reservations.categorie",
+    "pk": 2,
+    "fields": {
+      "nom": "Ordinateurs",
+      "slug": "ordinateurs"
+    }
+  },
+  {
+    "model": "reservations.categorie",
+    "pk": 3,
+    "fields": {
+      "nom": "Salles",
+      "slug": "salles"
+    }
+  },
+  {
+    "model": "reservations.materiel",
+    "pk": 1,
+    "fields": {
+      "reference": "ORD-0001",
+      "nom": "MacBook Air M3",
+      "categorie": 2,
+      "etat": "en_service"
+    }
+  },
+  {
+    "model": "reservations.materiel",
+    "pk": 2,
+    "fields": {
+      "reference": "ORD-0002",
+      "nom": "ThinkPad T14",
+      "categorie": 2,
+      "etat": "en_service"
+    }
+  },
+  {
+    "model": "reservations.materiel",
+    "pk": 3,
+    "fields": {
+      "reference": "ORD-0003",
+      "nom": "Dell XPS 13",
+      "categorie": 2,
+      "etat": "en_service"
+    }
+  },
+  {
+    "model": "reservations.materiel",
+    "pk": 4,
+    "fields": {
+      "reference": "CAM-0001",
+      "nom": "Caméra Sony ZV-E10",
+      "categorie": 1,
+      "etat": "en_service"
+    }
+  },
+  {
+    "model": "reservations.materiel",
+    "pk": 5,
+    "fields": {
+      "reference": "MIC-0001",
+      "nom": "Micro Rode NT-USB",
+      "categorie": 1,
+      "etat": "en_service"
+    }
+  },
+  {
+    "model": "reservations.materiel",
+    "pk": 6,
+    "fields": {
+      "reference": "VID-0001",
+      "nom": "Vidéoprojecteur Epson",
+      "categorie": 1,
+      "etat": "maintenance"
+    }
+  },
+  {
+    "model": "reservations.materiel",
+    "pk": 7,
+    "fields": {
+      "reference": "SAL-0101",
+      "nom": "Salle de réunion 101",
+      "categorie": 3,
+      "etat": "en_service"
+    }
+  },
+  {
+    "model": "reservations.materiel",
+    "pk": 8,
+    "fields": {
+      "reference": "SAL-0204",
+      "nom": "Studio podcast 204",
+      "categorie": 3,
+      "etat": "en_service"
+    }
+  }
+]

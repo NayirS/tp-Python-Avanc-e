@@ -1,0 +1,37 @@
+{% load static %}{% comment %}
+  Fourni. « {% url ... as nom %} » ne provoque pas d'erreur quand la route n'existe pas encore :
+  les liens du menu apparaissent au fil du TP. L'héritage de templates est expliqué demain.
+{% endcomment %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Catalogue{% endblock %} · Campus</title>
+  <link rel="stylesheet" href="{% static 'reservations/campus.css' %}">
+</head>
+<body>
+{% url 'reservations:mes-reservations' as lien_reservations %}
+{% url 'reservations:demandes' as lien_demandes %}
+{% url 'login' as lien_connexion %}
+{% url 'logout' as lien_deconnexion %}
+<header>
+  <nav>
+    <a class="marque" href="{% url 'reservations:catalogue' %}">Campus</a>
+    {% if user.is_authenticated and lien_reservations %}<a href="{{ lien_reservations }}">Mes réservations</a>{% endif %}
+    {% if perms.reservations.traiter_reservation and lien_demandes %}<a href="{{ lien_demandes }}">Demandes</a>{% endif %}
+  </nav>
+  <div class="actions">
+    {% if user.is_authenticated and lien_deconnexion %}
+      <span>{{ user.username }}</span>
+      <form method="post" action="{{ lien_deconnexion }}">{% csrf_token %}<button class="lien">Déconnexion</button></form>
+    {% elif lien_connexion %}
+      <a href="{{ lien_connexion }}">Connexion</a>
+    {% endif %}
+  </div>
+</header>
+<main>
+  {% for message in messages %}<p class="message {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
+  {% block contenu %}{% endblock %}
+</main>
+</body>
+</html>

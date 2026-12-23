@@ -1,0 +1,22 @@
+{% extends "reservations/base.html" %}
+{% block titre %}Demandes{% endblock %}
+{% block contenu %}
+<h1>Demandes</h1>
+{% for demande in demandes %}
+  {% url 'reservations:traiter' demande.pk as lien_traiter %}
+  <article class="carte">
+    <strong>{{ demande.materiel }}</strong>
+    <span>{{ demande.emprunteur }} · {{ demande.debut|date:"d/m/Y" }} – {{ demande.fin|date:"d/m/Y" }}</span>
+    <span>{{ demande.motif }}</span>
+    {% if lien_traiter %}
+    <form method="post" action="{{ lien_traiter }}">
+      {% csrf_token %}
+      <button name="decision" value="valider">Valider</button>
+      <button name="decision" value="refuser" class="secondaire">Refuser</button>
+    </form>
+    {% endif %}
+  </article>
+{% empty %}
+  <p>Aucune demande en attente.</p>
+{% endfor %}
+{% endblock %}
