@@ -12,13 +12,13 @@ dev = ["babel>=2.16", "pytest>=8", "pytest-django>=4.9", "ruff>=0.9"]
 package = false
 
 [tool.pytest.ini_options]
-DJANGO_SETTINGS_MODULE = "config.settings"
+DJANGO_SETTINGS_MODULE = "config.settings.test"
 python_files = ["test_*.py"]
 testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 88
-extend-exclude = ["migrations", "config/settings.py"]
+extend-exclude = ["migrations", "config/settings/base.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

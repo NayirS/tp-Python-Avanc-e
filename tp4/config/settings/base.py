@@ -13,19 +13,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-corrige-du-tp2'
-
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = []
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 
 # Application definition
@@ -140,9 +128,6 @@ SEUIL_REQUETE_LENTE_MS = 500
 
 # Journalisation
 
-DOSSIER_LOGS = BASE_DIR / 'logs'
-DOSSIER_LOGS.mkdir(exist_ok=True)
-
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
@@ -161,17 +146,8 @@ LOGGING = {
             'filters': ['identifiant'],
             'formatter': 'detaille',
         },
-        'fichier': {
-            'class': 'logging.handlers.RotatingFileHandler',
-            'filename': DOSSIER_LOGS / 'campus.log',
-            'maxBytes': 1_000_000,
-            'backupCount': 5,
-            'encoding': 'utf-8',
-            'filters': ['identifiant'],
-            'formatter': 'detaille',
-        },
     },
     'loggers': {
-        'reservations': {'handlers': ['console', 'fichier'], 'level': 'INFO'},
+        'reservations': {'handlers': ['console'], 'level': 'INFO'},
     },
 }
