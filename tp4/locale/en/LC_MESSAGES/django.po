@@ -28,16 +28,16 @@ msgstr "Catalogue"
 
 #: reservations/templates/reservations/base.html:17
 msgid "Mes réservations"
-msgstr ""
+msgstr "My bookings"
 
 #: reservations/templates/reservations/base.html:18
 msgid "Demandes"
-msgstr ""
+msgstr "Requests"
 
 #: reservations/templates/reservations/base.html:23
 msgid "Déconnexion"
-msgstr ""
+msgstr "Log out"
 
 #: reservations/templates/reservations/base.html:25
 msgid "Connexion"
-msgstr ""
+msgstr "Log in"

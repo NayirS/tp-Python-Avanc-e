@@ -10,6 +10,7 @@ register_converter(ReferenceConverter, "reference")
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("comptes/", include("django.contrib.auth.urls")),
+    path("i18n/", include("django.conf.urls.i18n")),
     path("etat/", views.etat, name="etat"),
     path("api/", include("reservations.urls_api")),
     path("", include("reservations.urls")),
