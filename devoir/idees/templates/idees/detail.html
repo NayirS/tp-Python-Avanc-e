@@ -4,4 +4,7 @@
 <h1>{{ idee.titre }}</h1>
 {{ idee.description|linebreaks }}
 <p>Proposée par {{ idee.auteur }} · {% include "idees/partiels/votes.html" %}</p>
+{% if user.is_authenticated and user != idee.auteur %}
+<form method="post" action="{% url 'idees:voter' idee.pk %}">{% csrf_token %}<button>Voter</button></form>
+{% endif %}
 {% endblock %}

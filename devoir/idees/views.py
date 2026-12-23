@@ -1,9 +1,14 @@
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
+from django.core.exceptions import PermissionDenied
+from django.shortcuts import get_object_or_404, redirect
+from django.views.decorators.http import require_POST
 from django.views.generic import CreateView, DetailView, ListView
 
 from .forms import IdeeForm
-from .models import Idee
+from .models import Idee, Vote
 
 
 class ListeView(ListView):
@@ -31,3 +36,17 @@ class ProposerView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
     def form_valid(self, form):
         form.instance.auteur = self.request.user
         return super().form_valid(form)
+
+
+@require_POST
+@login_required
+def voter(request, pk):
+    idee = get_object_or_404(Idee, pk=pk)
+    if idee.auteur == request.user:
+        raise PermissionDenied
+    _, nouveau = Vote.objects.get_or_create(idee=idee, votant=request.user)
+    if nouveau:
+        messages.success(request, "Votre vote est enregistré.")
+    else:
+        messages.warning(request, "Vous avez déjà voté pour cette idée.")
+    return redirect(idee)
