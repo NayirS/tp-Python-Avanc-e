@@ -1,0 +1,7 @@
+{% extends "idees/base.html" %}
+{% block titre %}{{ idee.titre }}{% endblock %}
+{% block contenu %}
+<h1>{{ idee.titre }}</h1>
+{{ idee.description|linebreaks }}
+<p>Proposée par {{ idee.auteur }} · {% include "idees/partiels/votes.html" %}</p>
+{% endblock %}
