@@ -1,14 +1,19 @@
+import logging
+
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.decorators import login_required, permission_required
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.core.exceptions import PermissionDenied
+from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect
 from django.views.decorators.http import require_POST
 from django.views.generic import CreateView, DetailView, ListView
 
 from .forms import IdeeForm
 from .models import Idee, Vote
+
+logger = logging.getLogger(__name__)
 
 
 class ListeView(ListView):
@@ -50,3 +55,28 @@ def voter(request, pk):
     else:
         messages.warning(request, "Vous avez déjà voté pour cette idée.")
     return redirect(idee)
+
+
+class ModerationView(PermissionRequiredMixin, ListView):
+    permission_required = "idees.moderer_idee"
+    raise_exception = True
+    template_name = "idees/moderation.html"
+    context_object_name = "idees"
+    queryset = (
+        Idee.objects.filter(statut=Idee.Statut.PROPOSEE)
+        .select_related("auteur")
+        .order_by("creee_le")
+    )
+
+
+@require_POST
+@permission_required("idees.moderer_idee", raise_exception=True)
+def changer_statut(request, pk):
+    idee = get_object_or_404(Idee, pk=pk)
+    statut = request.POST.get("statut")
+    if statut not in (Idee.Statut.RETENUE, Idee.Statut.ECARTEE):
+        return HttpResponseBadRequest("Statut inconnu.")
+    idee.statut = statut
+    idee.save()
+    logger.info("Idée %s : statut %s, par %s", idee.pk, statut, request.user)
+    return redirect("idees:moderation")
