@@ -18,7 +18,7 @@
   <nav>
     <a class="marque" href="{% url 'reservations:catalogue' %}">Campus</a>
     {% if user.is_authenticated and lien_reservations %}<a href="{{ lien_reservations }}">Mes réservations</a>{% endif %}
-    {% if perms.reservations.traiter_reservation and lien_demandes %}<a href="{{ lien_demandes }}">Demandes</a>{% endif %}
+    {% if perms.reservations.traiter_reservation and lien_demandes %}<a href="{{ lien_demandes }}">Demandes ({{ demandes_en_attente }})</a>{% endif %}
   </nav>
   <div class="actions">
     {% if user.is_authenticated and lien_deconnexion %}

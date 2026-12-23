@@ -23,11 +23,5 @@
     <p>Aucun matériel trouvé.</p>
   {% endfor %}
 </div>
-{% if page_obj.has_other_pages %}
-<nav class="pagination" aria-label="Pages">
-  {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}">Précédent</a>{% endif %}
-  <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
-  {% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}">Suivant</a>{% endif %}
-</nav>
-{% endif %}
+{% include "reservations/partiels/pagination.html" %}
 {% endblock %}
