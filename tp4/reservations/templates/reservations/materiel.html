@@ -1,0 +1,12 @@
+{% extends "reservations/base.html" %}
+{% block titre %}{{ materiel.nom }}{% endblock %}
+{% block contenu %}
+{% url 'reservations:reserver' materiel.reference as lien_reserver %}
+<h1>{{ materiel.nom }}</h1>
+<p>
+  <a href="{% url 'reservations:categorie' materiel.categorie.slug %}">{{ materiel.categorie }}</a>
+  · {{ materiel.reference }} · {{ materiel.get_etat_display }}
+</p>
+{{ materiel.description|linebreaks }}
+{% if materiel.est_reservable and lien_reserver %}<a class="bouton" href="{{ lien_reserver }}">Réserver</a>{% endif %}
+{% endblock %}

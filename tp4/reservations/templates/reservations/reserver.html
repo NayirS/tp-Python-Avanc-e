@@ -1,0 +1,10 @@
+{% extends "reservations/base.html" %}
+{% block titre %}Réserver{% endblock %}
+{% block contenu %}
+<h1>Réserver : {{ materiel.nom }}</h1>
+<form method="post" class="fiche">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button>Envoyer la demande</button>
+</form>
+{% endblock %}
